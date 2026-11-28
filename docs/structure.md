@@ -58,6 +58,7 @@ marketplace.json의 규칙:
 | dev-common | development | 1.0.0 | MCP(`context7`, stdio/npx) | 라이브러리 버전별 문서 조회 |
 | dev-csharp | development | 1.0.0 | MCP(`microsoft-learn`, http), SessionStart 컨텍스트 | MS Learn 조회, `.sln`에서 프로젝트 경로를 찾게 하는 지침 |
 | test-creator | development | 1.0.0 | 스킬 2개(`unit-test-creator`, `integration-test-creator`) | 단위/통합 테스트 작성 |
+| sonarqube | development | 1.0.0 | MCP(`sonarqube`, stdio/cmd → Java JAR) | SonarQube 이슈·품질 게이트 조회. Windows 전용, Java 21+ 필요 |
 | notify-await | productivity | 1.0.1 | Notification 훅(`permission_prompt`), PowerShell | 응답 대기 시 Windows 토스트 |
 | notify-done | productivity | 1.0.1 | Stop 훅, PowerShell | 응답 완료 시 Windows 토스트 |
 | smart-git | productivity | 1.0.0 | SessionStart 컨텍스트 3개, 명령 `git/review` | 브랜치 범위·해시 표기 지침, 브랜치 리뷰 |
@@ -94,6 +95,13 @@ notify-await, notify-done이 이 패턴을 쓴다. `powershell -NoProfile -Execu
 ### 3. MCP 서버
 
 플러그인 루트의 `.mcp.json`에 `mcpServers`를 정의한다. 원격 서버는 `type`(`http`/`sse`/`ws`) + `url`, 로컬 서버는 `command` + `args`로 쓴다. 설치된 MCP 도구 이름은 `mcp__plugin_<plugin>_<server>__<tool>` 형태가 된다. 알 수 없는 `type`을 쓰면 로더가 오류 없이 그 서버를 버린다.
+
+sonarqube는 실행 스크립트로 서버를 띄운다. `.mcp.json`이 `cmd /d /c ${CLAUDE_PLUGIN_ROOT}\scripts\start.cmd`를 실행하면, `start.cmd`는 `prepare.ps1`에게서 Java 경로, JAR 경로, 설정값을 `KEY=VALUE`로 받아 `java -jar`로 서버를 시작한다.
+
+- stdout은 MCP 통신 채널이다. 그래서 스크립트의 메시지는 모두 stderr로 보낸다.
+- 처음 실행할 때 내려받은 JAR은 `${CLAUDE_PLUGIN_DATA}`에 둔다. 이 경로는 플러그인을 업데이트해도 유지된다.
+- `.cmd`는 CRLF여야 cmd.exe가 제대로 읽는다. 그래서 플러그인 안의 `.gitattributes`에 `*.cmd text eol=crlf`를 둔다.
+- `prepare.ps1`은 Windows PowerShell 5.1에서 돌아가야 하므로 ASCII로만 작성한다.
 
 ### 4. 명령
 

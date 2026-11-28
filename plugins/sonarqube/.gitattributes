@@ -1,0 +1,3 @@
+# cmd.exe misparses batch files with LF-only line endings (labels, long lines),
+# so keep CRLF here despite the repository-wide eol=lf.
+*.cmd text eol=crlf

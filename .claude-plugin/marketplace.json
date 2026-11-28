@@ -21,6 +21,11 @@
       "category": "development"
     },
     {
+      "name": "sonarqube",
+      "source": "./plugins/sonarqube",
+      "category": "development"
+    },
+    {
       "name": "notify-await",
       "source": "./plugins/notify-await",
       "category": "productivity"
