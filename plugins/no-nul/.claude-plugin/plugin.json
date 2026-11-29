@@ -1,7 +1,7 @@
 {
   "name": "no-nul",
   "description": "It will no longer create a nul file.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Gukhyeon Ryu",
     "email": "rgh4806@gmail.com",

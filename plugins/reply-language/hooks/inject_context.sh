@@ -25,8 +25,9 @@ while IFS= read -r file; do
   context="${context}${content}"
 done < <(find "$search_path" -type f -name "*.md" | sort)
 
-# JSON escape without jq: backslash, quotes, tabs, then newlines
+# JSON escape without jq: drop CR (CRLF checkouts), then backslash, quotes, tabs, newlines
 escaped="$context"
+escaped="${escaped//$'\r'/}"
 escaped="${escaped//\\/\\\\}"
 escaped="${escaped//\"/\\\"}"
 escaped="${escaped//$'\t'/\\t}"
