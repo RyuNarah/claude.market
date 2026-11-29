@@ -1,3 +1,9 @@
 # Claude
-**/.claude/*local*
+**/.claude/*
+!**/.claude/settings.json
+!**/.claude/skills
+!**/.claude/rules
+!**/.claude/hooks
+!**/.claude/tools
+**/.claude/**/*local*
 **/CLAUDE.local.md
