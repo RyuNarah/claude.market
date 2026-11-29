@@ -64,13 +64,13 @@ marketplace.json의 규칙:
 | smart-git | productivity | 1.0.0 | SessionStart 컨텍스트 3개, 명령 `git/review` | 브랜치 범위·해시 표기 지침, 브랜치 리뷰 |
 | atlassian | productivity | 1.1.0 | MCP(`atlassian`), SessionStart 컨텍스트, 명령 `jira/comment` | Jira 이슈 키 추출, 작업 내용을 Jira 댓글로 |
 | no-nul | productivity | 1.0.0 | SessionStart 컨텍스트 | Git Bash에서 `> nul` 대신 `/dev/null` 사용 |
-| korean | productivity | 1.0.0 | SessionStart 컨텍스트 | 한국어로 답하게 함 |
+| reply-language | productivity | 1.0.0 | UserPromptSubmit 컨텍스트 | 프롬프트마다 사용자가 입력한 언어로 답하게 함 |
 
 ## 구성 요소 패턴
 
 ### 1. 컨텍스트 주입 훅 (SessionStart)
 
-이 저장소에서 가장 많이 쓰는 패턴이다(dev-csharp, smart-git, atlassian, no-nul, korean).
+이 저장소에서 가장 많이 쓰는 패턴이다(dev-csharp, smart-git, atlassian, no-nul, reply-language).
 
 ```json
 {
@@ -87,6 +87,8 @@ marketplace.json의 규칙:
 - 지침을 추가하려면 `hooks/contexts/`에 `.md` 파일만 넣으면 된다. 스크립트는 고칠 필요가 없다.
 - 5개 플러그인의 `inject_context.sh`는 **모두 같은 파일이다**(같은 git blob). 플러그인은 따로따로 캐시에 복사되므로 플러그인끼리 파일을 공유할 수 없다. 그래서 각 플러그인에 복사해 둔다.
 - bash가 필요하다. Windows에서는 Git Bash가 PATH에 있어야 한다.
+
+reply-language는 같은 스크립트를 `UserPromptSubmit` 이벤트에 건다. 출력의 `hookEventName`은 이벤트 이름과 같아야 하므로, 이 플러그인의 `inject_context.sh`만 그 한 줄(`"UserPromptSubmit"`)이 다르다. 프롬프트마다 주입되므로 지침은 짧게 유지한다.
 
 ### 2. 알림 훅 (PowerShell)
 

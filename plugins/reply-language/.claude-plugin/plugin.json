@@ -1,0 +1,12 @@
+{
+  "name": "reply-language",
+  "description": "Reminds Claude on every prompt to reply in the language the user writes in.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Gukhyeon Ryu",
+    "email": "rgh4806@gmail.com",
+    "url": "https://github.com/rgh4806"
+  },
+  "homepage": "https://github.com/RuyNarah/claude.market/blob/main/plugins/reply-language/README.md",
+  "repository": "https://github.com/RuyNarah/claude.market/blob/main/plugins/reply-language"
+}

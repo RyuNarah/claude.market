@@ -39,7 +39,7 @@ plugins/<name>/
 
 | 넣을 것 | 위치 | 참고할 기존 플러그인 |
 |---|---|---|
-| 세션 시작 시 지침 주입 | `hooks/hooks.json` + `hooks/inject_context.sh` + `hooks/contexts/*.md` | korean (가장 단순함) |
+| 세션 시작 시 지침 주입 | `hooks/hooks.json` + `hooks/inject_context.sh` + `hooks/contexts/*.md` | no-nul (가장 단순함) |
 | 이벤트 훅 스크립트 | `hooks/hooks.json` + `hooks/scripts/` | notify-done |
 | MCP 서버 | `.mcp.json` | dev-csharp(원격 http), dev-common(npx) |
 | 슬래시 명령 | `commands/<group>/<name>.md` → `/<plugin>:<group>:<name>` | smart-git |
@@ -113,7 +113,7 @@ plugins/<name>/
 - [ ] 플러그인 파일 수정
 - [ ] `plugins/<name>/.claude-plugin/plugin.json`의 `version` 올리기
 - [ ] 여러 플러그인에 복사된 파일을 고쳤다면 복사본을 모두 같게 맞추기(각 플러그인의 버전도 올린다)
-  - `inject_context.sh`: atlassian, dev-csharp, korean, no-nul, smart-git
+  - `inject_context.sh`: atlassian, dev-csharp, no-nul, smart-git, reply-language(`hookEventName`만 `UserPromptSubmit`)
   - `notify.ps1`, `assets/icon.png`: notify-await, notify-done
 - [ ] **`plugins/<name>/README.md` 갱신**: 구성 요소, 명령·스킬 이름, 요구 사항이 바뀐 내용 반영
 - [ ] **루트 `README.md` 카탈로그 갱신**: 설명·카테고리·이름이 바뀌었으면 반영하고, 그렇지 않더라도 카탈로그가 현재 상태와 일치하는지 확인

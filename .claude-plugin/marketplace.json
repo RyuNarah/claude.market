@@ -51,8 +51,8 @@
       "category": "productivity"
     },
     {
-      "name": "korean",
-      "source": "./plugins/korean",
+      "name": "reply-language",
+      "source": "./plugins/reply-language",
       "category": "productivity"
     }
   ]

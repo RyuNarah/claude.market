@@ -32,5 +32,5 @@ Windows 환경에서 `nul` 파일을 만들지 않도록 합니다.
 [**Atlassian**](plugins/atlassian/README.md)  
 Atlassian을 사용하기 위한 환경을 구축합니다.
 
-[**Korean**](plugins/korean/README.md)  
-사용자가 한국인인 것을 알리고 한국어로 답하도록 합니다.
+[**Reply-Language**](plugins/reply-language/README.md)  
+프롬프트마다 지침을 넣어 사용자가 입력한 언어로 답하도록 합니다.

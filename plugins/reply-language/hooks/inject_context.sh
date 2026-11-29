@@ -35,7 +35,7 @@ escaped="${escaped//$'\n'/\\n}"
 cat <<EOF
 {
   "hookSpecificOutput": {
-    "hookEventName": "SessionStart",
+    "hookEventName": "UserPromptSubmit",
     "additionalContext": "${escaped}"
   }
 }
