@@ -54,6 +54,11 @@
       "name": "reply-language",
       "source": "./plugins/reply-language",
       "category": "productivity"
+    },
+    {
+      "name": "herdr",
+      "source": "./plugins/herdr",
+      "category": "productivity"
     }
   ]
 }

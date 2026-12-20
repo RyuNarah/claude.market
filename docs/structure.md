@@ -65,6 +65,7 @@ marketplace.json의 규칙:
 | atlassian | productivity | 1.1.0 | MCP(`atlassian`), SessionStart 컨텍스트, 명령 `jira/comment` | Jira 이슈 키 추출, 작업 내용을 Jira 댓글로 |
 | no-nul | productivity | 1.0.0 | SessionStart 컨텍스트 | Git Bash에서 `> nul` 대신 `/dev/null` 사용 |
 | reply-language | productivity | 1.0.0 | UserPromptSubmit 컨텍스트 | 프롬프트마다 사용자가 입력한 언어로 답하게 함 |
+| herdr | productivity | 1.0.0 | 스킬 1개(`herdr`) | Herdr 앱 수정: AGENTS.md 읽기, 업데이트 후 복제본·단축키 점검 |
 
 ## 구성 요소 패턴
 

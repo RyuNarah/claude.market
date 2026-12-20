@@ -34,3 +34,6 @@ Atlassian을 사용하기 위한 환경을 구축합니다.
 
 [**Reply-Language**](plugins/reply-language/README.md)  
 프롬프트마다 지침을 넣어 사용자가 입력한 언어로 답하도록 합니다.
+
+[**Herdr**](plugins/herdr/README.md)  
+Herdr 앱을 바꿀 때 AGENTS.md를 읽게 하고, 업데이트 후 복제한 레이아웃·mod와 단축키를 점검하는 스킬을 제공합니다.

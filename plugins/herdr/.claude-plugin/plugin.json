@@ -1,0 +1,12 @@
+{
+  "name": "herdr",
+  "description": "Provides a skill for customizing the Herdr app: reads its AGENTS.md and reviews cloned layouts, mods and keys after Herdr updates.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Gukhyeon Ryu",
+    "email": "rgh4806@gmail.com",
+    "url": "https://github.com/rgh4806"
+  },
+  "homepage": "https://github.com/RuyNarah/claude.market/blob/main/plugins/herdr/README.md",
+  "repository": "https://github.com/RuyNarah/claude.market/blob/main/plugins/herdr"
+}
